@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Práctica de autenticación</title>
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <main>
+    <h1>Práctica de autenticación</h1>
+    <p>Inicio de sesión con Firebase Authentication</p>
+    <p id="modo" class="nota"></p>
+    <section id="inicio">
+      <h2>Iniciar sesión</h2>
+      <form id="formulario">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" type="email" required autocomplete="username">
+        <label for="clave">Contraseña</label>
+        <input id="clave" type="password" required autocomplete="current-password">
+        <button type="submit">Ingresar</button>
+      </form>
+    </section>
+    <section id="sesion" hidden>
+      <h2>Sesión iniciada</h2>
+      <p id="perfil"></p>
+      <p>La siguiente consulta está disponible solo para el rol administrador.</p>
+      <button id="consultar">Consultar panel de administración</button>
+      <button id="salir" class="secundario">Cerrar sesión</button>
+    </section>
+    <p id="mensaje" role="status" aria-live="polite"></p>
+  </main>
+  <script src="/firebase/firebase-app-compat.js"></script>
+  <script src="/firebase/firebase-auth-compat.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

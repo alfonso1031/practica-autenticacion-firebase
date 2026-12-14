@@ -1,0 +1,19 @@
+services:
+  emulador:
+    build: .
+    command: ./node_modules/.bin/firebase emulators:start --only auth --project demo-autenticacion
+    ports:
+      - "127.0.0.1:9099:9099"
+
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:3001:3000"
+    environment:
+      GCLOUD_PROJECT: demo-autenticacion
+      FIREBASE_AUTH_EMULATOR_HOST: emulador:9099
+      FIREBASE_WEB_API_KEY: clave-de-prueba
+      PRACTICA_CLAVE_ESTUDIANTE: ${PRACTICA_CLAVE_ESTUDIANTE:?Ejecuta configurar-demo.ps1 primero}
+      PRACTICA_CLAVE_ADMINISTRADOR: ${PRACTICA_CLAVE_ADMINISTRADOR:?Ejecuta configurar-demo.ps1 primero}
+    depends_on:
+      - emulador

@@ -1,0 +1,13 @@
+# Configuración opcional para un proyecto real de Firebase.
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:3001:3000"
+    environment:
+      GCLOUD_PROJECT: ${GCLOUD_PROJECT:?Configure GCLOUD_PROJECT en .env}
+      FIREBASE_WEB_API_KEY: ${FIREBASE_WEB_API_KEY:?Configure FIREBASE_WEB_API_KEY en .env}
+      FIREBASE_AUTH_DOMAIN: ${FIREBASE_AUTH_DOMAIN:?Configure FIREBASE_AUTH_DOMAIN en .env}
+      GOOGLE_APPLICATION_CREDENTIALS: /credenciales/firebase-admin.json
+    volumes:
+      - ./credenciales/firebase-admin.json:/credenciales/firebase-admin.json:ro
