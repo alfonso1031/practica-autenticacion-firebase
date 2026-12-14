@@ -2,7 +2,7 @@
 
 Aplicación web sencilla que usa **Firebase Authentication** para iniciar y cerrar sesión con correo y contraseña. Tiene dos roles: `estudiante` y `administrador`. El administrador puede consultar un informe de ejemplo; el servidor verifica el token de Firebase y el rol antes de responder.
 
-La práctica utiliza JavaScript, Node.js, Express, Firebase Authentication, Firebase Admin SDK y Docker Compose. La ejecución principal usa el **emulador oficial de Firebase Authentication**, por lo que no necesita una cuenta ni un proyecto de Firebase en la nube. Más abajo se explica cómo configurar opcionalmente un proyecto real.
+La práctica utiliza JavaScript, Node.js, Express, Firebase Authentication, Firebase Admin SDK y Docker Compose. Se puede ejecutar con el **emulador oficial de Firebase Authentication** sin crear un proyecto en la nube, o conectarse a un proyecto real de Firebase. Las capturas de ambos casos están más abajo.
 
 ## Requisitos
 
@@ -42,7 +42,7 @@ La aplicación crea dos cuentas **solo en el emulador**: `estudiante@ejemplo.com
 
 El cierre de sesión elimina la sesión del navegador. En un sistema real, la revocación de tokens ya emitidos requiere controles adicionales de sesión; aquí no se implementa esa función.
 
-## Capturas de funcionamiento
+## Capturas con el emulador
 
 **Inicio de sesión**
 
@@ -76,14 +76,14 @@ python -m unittest -v prueba_integracion
 
 Se comprueba el rechazo sin sesión, el inicio de sesión, la denegación al estudiante, el acceso del administrador y una contraseña incorrecta. La prueba utiliza exclusivamente el emulador local.
 
-## Opcional: conectar un proyecto real de Firebase
+## Conectar un proyecto real de Firebase
 
-La ejecución y las capturas de este repositorio corresponden al emulador. Para conectar un proyecto real es necesario tener acceso a Firebase y configurar las credenciales de ese proyecto:
+Para conectar un proyecto real es necesario tener acceso a Firebase y configurar las credenciales de ese proyecto. La práctica también se ejecutó con el proyecto `practica-autenticacion-f20e6`, utilizando dos cuentas creadas únicamente para esta demostración.
 
 1. Cree o seleccione un proyecto en [Firebase Console](https://console.firebase.google.com/). En **Authentication > Sign-in method**, active **Correo electrónico/contraseña**.
 2. Registre una aplicación web en la configuración del proyecto y obtenga `projectId`, `apiKey` y `authDomain` de su configuración de Firebase.
 3. Copie `.env.example` a `.env` y complete `GCLOUD_PROJECT`, `FIREBASE_WEB_API_KEY` y `FIREBASE_AUTH_DOMAIN`. La clave web de Firebase identifica el proyecto; no es una credencial de administrador.
-4. Cree una cuenta de servicio con permisos apropiados para administrar Authentication y descargue su clave JSON. Guárdela localmente como `credenciales/firebase-admin.json`. Es una credencial privada: no la comparta ni la suba a GitHub. La carpeta está excluida en `.gitignore` y `.dockerignore`.
+4. En **Configuración del proyecto > Cuentas de servicio**, genere una clave JSON para el SDK de Admin y guárdela localmente como `credenciales/firebase-admin.json`. La cuenta de servicio necesita el rol **Administrador de Firebase Authentication** en IAM para administrar usuarios y asignar roles. La clave es privada: no la comparta ni la suba a GitHub. La carpeta está excluida en `.gitignore` y `.dockerignore`.
 5. En Authentication cree los usuarios de correo y contraseña que utilizará. No emplee las cuentas de prueba del emulador como credenciales reales.
 6. Inicie la aplicación con el archivo de Compose para Firebase real:
 
@@ -99,9 +99,27 @@ La ejecución y las capturas de este repositorio corresponden al emulador. Para 
 
    También se puede asignar `estudiante`. Después de cambiar el rol, cierre sesión y vuelva a entrar para obtener un token actualizado. La asignación se hace desde el servidor, no desde la página web.
 
-8. Abra <http://localhost:3001> y entre con la cuenta real. Esta opción necesita un proyecto y credenciales propios; no se ha probado contra un proyecto real en las capturas incluidas.
+8. Abra <http://localhost:3001> y entre con la cuenta creada en su proyecto. Esta opción necesita un proyecto y credenciales propios.
 
 Para detener el modo real use `docker compose -f compose.firebase.yaml down`.
+
+### Capturas con Firebase real
+
+El método correo y contraseña está habilitado y las dos cuentas de demostración aparecen en la consola:
+
+![Método de acceso habilitado en Firebase](capturas/firebase-proveedor.png)
+
+![Usuarios de demostración en Firebase Authentication](capturas/firebase-usuarios.png)
+
+La aplicación se ejecutó en Docker conectada a ese proyecto. Se muestra el inicio de sesión, el acceso denegado al estudiante, el acceso concedido al administrador y el cierre de sesión:
+
+![Inicio de sesión con Firebase real](capturas/firebase-inicio.png)
+
+![Acceso denegado para estudiante](capturas/firebase-estudiante.png)
+
+![Acceso al panel de administrador](capturas/firebase-administrador.png)
+
+![Cierre de sesión](capturas/firebase-cierre.png)
 
 ## Detener el modo de prueba
 
